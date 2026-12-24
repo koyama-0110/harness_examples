@@ -1,6 +1,4 @@
-"""テストプログラム（LLMは使わない）
-
-使い方：python3 tests/run_tests.py 候補のファイル.py
+"""テスト
 
 候補のコードについて，
   1. テストにいくつ通るか
@@ -14,7 +12,6 @@ import sys
 import time
 
 
-# 小さなテスト：(リスト, 窓の長さ, 正しい答え)
 TESTS = [
     ([1, 2, 3, 4], 2, [1.5, 2.5, 3.5]),
     ([5, 5, 5], 3, [5.0]),
@@ -27,7 +24,7 @@ TOTAL = len(TESTS) + 2               # 上のテスト ＋ ValueError ＋ ラン
 
 
 def correct_answer(values, k):
-    """答え合わせ用：遅いが確実に正しい書き方"""
+    """答え合わせ用の関数"""
     answer = []
     for start in range(len(values) - k + 1):
         window = values[start:start + k]
